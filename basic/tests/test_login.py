@@ -30,3 +30,12 @@ def test_login_rejected(login_page: LoginPage, username: str, password: str, mes
     expect(login_page.error).to_contain_text(message)
     expect(login_page.login_button).to_be_visible()  # Verify that the login button is still visible
 
+
+def test_login_slow_user(login_page: LoginPage, page: Page):
+    # Fill in the username and password fields with slow user credentials
+    login_page.login("performance_glitch_user", "secret_sauce")
+    # Wait for navigation to the inventory page
+    expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(InventoryPage(page).title).to_be_visible(timeout=15_000)  # Verify that the title "Products" is visible on the inventory page
+
+
