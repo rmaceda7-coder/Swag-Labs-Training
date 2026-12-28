@@ -1,6 +1,6 @@
 import pytest
 from playwright.sync_api import Page
-from basic.pages.login_page import LoginPage
+from swag_labs.pages.login_page import LoginPage
 
 @pytest.fixture
 def login_page(page: Page):

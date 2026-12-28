@@ -1,8 +1,7 @@
 from playwright.sync_api import Page, expect
-from basic.pages import cart_page
-from basic.pages.login_page import LoginPage
-from basic.pages.inventory_page import InventoryPage
-from basic.pages.cart_page import CartPage
+from swag_labs.pages.login_page import LoginPage
+from swag_labs.pages.inventory_page import InventoryPage
+from swag_labs.pages.cart_page import CartPage
 
 def test_add_to_cart(login_page: LoginPage, page: Page):
     # Log in with valid credentials

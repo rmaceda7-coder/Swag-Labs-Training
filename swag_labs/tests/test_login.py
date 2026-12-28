@@ -1,6 +1,6 @@
 from playwright.sync_api import Page, expect
-from basic.pages.login_page import LoginPage
-from basic.pages.inventory_page import InventoryPage
+from swag_labs.pages.login_page import LoginPage
+from swag_labs.pages.inventory_page import InventoryPage
 import pytest
 
 
