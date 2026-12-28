@@ -5,6 +5,7 @@ class InventoryPage:
         self.page = page
         self.title = page.get_by_text("Products", exact=True)
         self.cart_badge = page.locator("[data-test='shopping-cart-badge']")
+        self.cart_link = page.locator("[data-test='shopping-cart-link']")
 
     def product(self, name: str):
         return self.page.locator("[data-test='inventory-item']").filter(has_text=name)
@@ -14,3 +15,8 @@ class InventoryPage:
 
     def remove_from_cart(self, name: str):
         self.product(name).get_by_role("button", name="Remove").click()
+
+    def open_cart(self):
+        self.cart_link.click()
+
+    
