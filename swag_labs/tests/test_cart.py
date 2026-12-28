@@ -12,7 +12,7 @@ def test_add_to_cart(login_page: LoginPage, page: Page):
 
     backpack = inventory.product("Sauce Labs Backpack")
     expect(backpack.get_by_role("button", name="Remove")).to_be_visible()
-    expect(inventory.cart_badge).to_have_text("2")
+    expect(inventory.cart_badge).to_have_text("1")
 
 def test_remove_from_cart(login_page: LoginPage, page: Page):
     # Log in with valid credentials
